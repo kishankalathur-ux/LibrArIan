@@ -1,6 +1,7 @@
-
 import sqlite3
 from pathlib import Path
+
+from werkzeug.security import generate_password_hash, check_password_hash
 
 from models import StoryProfile, ReaderPreferences
 
@@ -56,7 +57,44 @@ def initialize_database():
         connection.execute("""
             CREATE TABLE IF NOT EXISTS readers (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                username TEXT NOT NULL UNIQUE
+                username TEXT NOT NULL UNIQUE,
+                password_hash TEXT
+            )
+        """)
+
+        reader_columns = {
+            row["name"]
+            for row in connection.execute("PRAGMA table_info(readers)").fetchall()
+        }
+        if "password_hash" not in reader_columns:
+            connection.execute("ALTER TABLE readers ADD COLUMN password_hash TEXT")
+
+        # Series
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS series (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                reader_id INTEGER NOT NULL,
+                name TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE(reader_id, name),
+                FOREIGN KEY(reader_id)
+                    REFERENCES readers(id)
+                    ON DELETE CASCADE
+            )
+        """)
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS series_books (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                series_id INTEGER NOT NULL,
+                title TEXT NOT NULL,
+                author TEXT,
+                rating REAL NOT NULL CHECK(rating >= 1 AND rating <= 5),
+                position INTEGER NOT NULL DEFAULT 0,
+                UNIQUE(series_id, title),
+                FOREIGN KEY(series_id)
+                    REFERENCES series(id)
+                    ON DELETE CASCADE
             )
         """)
 
@@ -150,21 +188,43 @@ def initialize_database():
 # READER FUNCTIONS
 # --------------------------------------------------
 
-def create_reader(username):
+def create_reader(username, password):
 
     username = username.strip()
 
     if not username:
         raise ValueError("Username cannot be empty")
+    if not password:
+        raise ValueError("Password cannot be empty")
 
     with connect() as connection:
 
         cursor = connection.execute("""
-            INSERT INTO readers (username)
-            VALUES (?)
-        """, (username,))
+            INSERT INTO readers (username, password_hash)
+            VALUES (?, ?)
+        """, (username, generate_password_hash(password)))
 
         return cursor.lastrowid
+
+
+def verify_reader_password(reader, password):
+    password_hash = reader.get("password_hash")
+    if not password_hash:
+        return True
+    return check_password_hash(password_hash, password)
+
+
+def set_reader_password(reader_id, password):
+    if not password:
+        raise ValueError("Password cannot be empty")
+
+    with connect() as connection:
+        cursor = connection.execute("""
+            UPDATE readers
+            SET password_hash = ?
+            WHERE id = ?
+        """, (generate_password_hash(password), reader_id))
+        return cursor.rowcount > 0
 
 
 def get_reader_by_username(username):
@@ -589,3 +649,84 @@ def get_unread_message_count(reader_id):
             WHERE receiver_id = ? AND read_at IS NULL
         """, (reader_id,)).fetchone()
         return row["unread_count"]
+
+
+# --------------------------------------------------
+# SERIES FUNCTIONS
+# --------------------------------------------------
+
+def create_series(reader_id, name):
+    name = name.strip()
+    if not name:
+        raise ValueError("Series name cannot be empty")
+
+    with connect() as connection:
+        cursor = connection.execute("""
+            INSERT INTO series (reader_id, name)
+            VALUES (?, ?)
+        """, (reader_id, name))
+        return cursor.lastrowid
+
+
+def get_reader_series(reader_id):
+    with connect() as connection:
+        cursor = connection.execute("""
+            SELECT id, name, created_at
+            FROM series
+            WHERE reader_id = ?
+            ORDER BY name
+        """, (reader_id,))
+        series = [dict(row) for row in cursor.fetchall()]
+
+        for item in series:
+            books_cursor = connection.execute("""
+                SELECT id, title, author, rating, position
+                FROM series_books
+                WHERE series_id = ?
+                ORDER BY position, id
+            """, (item["id"],))
+            item["books"] = [dict(row) for row in books_cursor.fetchall()]
+
+        return series
+
+
+def add_series_book(series_id, reader_id, title, author, rating, position):
+    title = title.strip()
+    if not title:
+        raise ValueError("Book title cannot be empty")
+
+    rating = float(rating)
+    if rating < 1 or rating > 5:
+        raise ValueError("Rating must be from 1 to 5")
+
+    with connect() as connection:
+        owner = connection.execute("""
+            SELECT id FROM series WHERE id = ? AND reader_id = ?
+        """, (series_id, reader_id)).fetchone()
+        if not owner:
+            raise ValueError("Series not found")
+
+        cursor = connection.execute("""
+            INSERT INTO series_books (series_id, title, author, rating, position)
+            VALUES (?, ?, ?, ?, ?)
+        """, (series_id, title, author.strip() or None, rating, int(position)))
+        return cursor.lastrowid
+
+
+def delete_series(series_id, reader_id):
+    with connect() as connection:
+        cursor = connection.execute("""
+            DELETE FROM series WHERE id = ? AND reader_id = ?
+        """, (series_id, reader_id))
+        return cursor.rowcount > 0
+
+
+def delete_series_book(book_id, reader_id):
+    with connect() as connection:
+        cursor = connection.execute("""
+            DELETE FROM series_books
+            WHERE id = ? AND series_id IN (
+                SELECT id FROM series WHERE reader_id = ?
+            )
+        """, (book_id, reader_id))
+        return cursor.rowcount > 0
