@@ -67,7 +67,7 @@ body {
     min-height: 100vh;
 }
 
-/* CANVA-INSPIRED FUTURISTIC THEME */
+
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap');
 
 :root {
@@ -1301,7 +1301,7 @@ textarea::placeholder {
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: #74dda9;
+    border-color: #87dda7;
     box-shadow: 0 0 0 3px rgba(116, 221, 169, 0.18);
 }
 
