@@ -35,7 +35,15 @@ from database import (
     are_friends,
     send_message,
     get_conversation,
-    get_unread_message_count
+    get_unread_message_count,
+    delete_reader,
+    verify_reader_password,
+    set_reader_password,
+    create_series,
+    get_reader_series,
+    add_series_book,
+    delete_series,
+    delete_series_book
 )
 
 # Models
@@ -139,8 +147,14 @@ def login():
             "username", ""
         ).strip()
 
+        password = request.form.get("password", "")
+
         if not username:
             flash("Please enter a username.", "error")
+            return redirect(url_for("login"))
+
+        if not password:
+            flash("Please enter a password.", "error")
             return redirect(url_for("login"))
 
         reader = get_reader_by_username(username)
@@ -148,7 +162,7 @@ def login():
         if reader is None:
 
             try:
-                reader_id = create_reader(username)
+                reader_id = create_reader(username, password)
 
             except Exception as error:
                 print("Account creation error:", error)
@@ -158,6 +172,13 @@ def login():
             session["reader_id"] = reader_id
 
         else:
+            if not verify_reader_password(reader, password):
+                flash("Incorrect username or password.", "error")
+                return redirect(url_for("login"))
+
+            if not reader.get("password_hash"):
+                set_reader_password(reader["id"], password)
+
             session["reader_id"] = reader["id"]
 
         flash("Welcome to LibrArIan!", "success")
@@ -603,6 +624,142 @@ def presence_heartbeat():
 
     update_presence(session["reader_id"])
     return jsonify({"ok": True})
+
+
+# --------------------------------------------------
+# SETTINGS
+# --------------------------------------------------
+
+@app.route("/settings", methods=["GET", "POST"])
+def settings():
+    if not login_required():
+        return redirect(url_for("login"))
+
+    reader = current_reader()
+
+    if reader is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    if request.method == "POST":
+        action = request.form.get("action", "")
+
+        if action == "theme":
+            theme = request.form.get("theme", "green")
+            if theme not in ("original", "green", "blue"):
+                theme = "green"
+
+            session["theme"] = theme
+            flash("Color scheme updated.", "success")
+            return redirect(url_for("settings"))
+
+        if action == "delete":
+            confirmation = request.form.get("confirmation", "").strip()
+
+            if confirmation != reader["username"]:
+                flash("Type your exact username to confirm deletion.", "error")
+                return redirect(url_for("settings"))
+
+            if delete_reader(reader["id"]):
+                session.clear()
+                flash("Your account and all associated data have been deleted.", "success")
+                return redirect(url_for("login"))
+
+            flash("Your account could not be deleted.", "error")
+
+        if action == "password":
+            current_password = request.form.get("current_password", "")
+            new_password = request.form.get("new_password", "")
+
+            if not verify_reader_password(reader, current_password):
+                flash("The current password is incorrect.", "error")
+                return redirect(url_for("settings"))
+
+            if len(new_password) < 6:
+                flash("Your new password must contain at least 6 characters.", "error")
+                return redirect(url_for("settings"))
+
+            set_reader_password(reader["id"], new_password)
+            flash("Password updated successfully.", "success")
+            return redirect(url_for("settings"))
+
+    statistics = get_reader_statistics(reader["id"])
+    friendships = get_friendships(reader["id"])
+    accepted_friends = sum(
+        1 for friendship in friendships
+        if friendship.get("status") == "accepted"
+    )
+    preferences = get_preferences(reader["id"])
+
+    return render_template(
+        "settings.html",
+        reader=reader,
+        statistics=statistics,
+        accepted_friends=accepted_friends,
+        preferences=preferences,
+        theme=session.get("theme", "green")
+    )
+
+
+# --------------------------------------------------
+# READING SERIES
+# --------------------------------------------------
+
+@app.route("/series", methods=["GET", "POST"])
+def series():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    reader = current_reader()
+
+    if reader is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    if request.method == "POST":
+        action = request.form.get("action", "")
+
+        try:
+            if action == "create_series":
+                create_series(reader["id"], request.form.get("series_name", ""))
+                flash("Series created.", "success")
+
+            elif action == "add_book":
+                add_series_book(
+                    int(request.form.get("series_id", "0")),
+                    reader["id"],
+                    request.form.get("title", ""),
+                    request.form.get("author", ""),
+                    request.form.get("rating", "3"),
+                    request.form.get("position", "0")
+                )
+                flash("Book added to the series.", "success")
+
+            elif action == "delete_series":
+                delete_series(
+                    int(request.form.get("series_id", "0")),
+                    reader["id"]
+                )
+                flash("Series deleted.", "success")
+
+            elif action == "delete_book":
+                delete_series_book(
+                    int(request.form.get("book_id", "0")),
+                    reader["id"]
+                )
+                flash("Book removed from the series.", "success")
+
+        except (ValueError, TypeError) as error:
+            flash(str(error), "error")
+
+        return redirect(url_for("series"))
+
+    return render_template(
+        "series.html",
+        reader=reader,
+        series=get_reader_series(reader["id"])
+    )
 
 
 # --------------------------------------------------
