@@ -1,9 +1,10 @@
-* {
+- {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Future theme base page: dark navy-to-indigo gradient background with cyan/violet radial glows, light ice-white text (#eef7ff) */
 body {
     position: relative;
     overflow-x: hidden;
@@ -24,6 +25,7 @@ body::after {
     z-index: 0;
 }
 
+/* Animated background star/particle dots: cyan (rgba(39,216,255,0.75)) and violet (rgba(138,79,255,0.65)) */
 body::before {
     background-image:
         radial-gradient(circle, rgba(39, 216, 255, 0.75) 1px, transparent 2px),
@@ -34,6 +36,7 @@ body::before {
     animation: futureParticles 18s linear infinite;
 }
 
+/* Animated perspective grid lines behind the page: faint sky blue (rgba(72,184,255,0.035)) */
 body::after {
     background:
         linear-gradient(rgba(72, 184, 255, 0.035) 1px, transparent 1px),
@@ -53,12 +56,13 @@ body::after {
     to { transform: perspective(600px) translateY(48px) rotateX(58deg) scale(1.4); }
 }
 
-* {
+- {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Fallback base page: dark slate background (#10131c) and off-white text (#f1f1f1) */
 body {
     font-family: 'Segoe UI', sans-serif;
     background: #10131c;
@@ -70,19 +74,21 @@ body {
 
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap');
 
+/* Future theme color variables (reused below) */
 :root {
-    --future-bg: #080d18;
-    --future-sidebar: rgba(10, 17, 32, 0.92);
-    --future-panel: rgba(17, 27, 48, 0.82);
-    --future-panel-alt: rgba(28, 41, 70, 0.88);
-    --future-border: rgba(100, 190, 255, 0.24);
-    --future-text: #eef7ff;
-    --future-muted: #9db3ca;
-    --future-cyan: #27d8ff;
-    --future-blue: #2f7cff;
-    --future-violet: #8a4fff;
+    --future-bg: #080d18;                         /* Deep navy background */
+    --future-sidebar: rgba(10, 17, 32, 0.92);     /* Translucent dark navy sidebar */
+    --future-panel: rgba(17, 27, 48, 0.82);       /* Translucent slate-blue card background */
+    --future-panel-alt: rgba(28, 41, 70, 0.88);   /* Slightly lighter translucent slate-blue */
+    --future-border: rgba(100, 190, 255, 0.24);   /* Soft translucent sky-blue border */
+    --future-text: #eef7ff;                       /* Ice-white primary text */
+    --future-muted: #9db3ca;                      /* Muted steel-blue secondary text */
+    --future-cyan: #27d8ff;                       /* Bright neon cyan accent */
+    --future-blue: #2f7cff;                       /* Bright electric blue accent */
+    --future-violet: #8a4fff;                     /* Bright violet accent */
 }
 
+/* Future theme page background & default text: dark navy gradient with cyan/violet glows, ice-white text (#eef7ff) */
 body {
     position: relative;
     overflow-x: hidden;
@@ -103,6 +109,7 @@ body::after {
     z-index: 0;
 }
 
+/* Animated background particles: cyan and violet dots */
 body::before {
     background-image:
         radial-gradient(circle, rgba(39, 216, 255, 0.75) 1px, transparent 2px),
@@ -113,6 +120,7 @@ body::before {
     animation: futureParticles 18s linear infinite;
 }
 
+/* Animated background grid: faint blue lines */
 body::after {
     background:
         linear-gradient(rgba(72, 184, 255, 0.035) 1px, transparent 1px),
@@ -140,6 +148,7 @@ body::after {
     z-index: 1;
 }
 
+/* Future theme sidebar: translucent dark navy background, soft blue right border, dark shadow */
 .sidebar {
     background: var(--future-sidebar);
     border-right: 1px solid var(--future-border);
@@ -147,6 +156,7 @@ body::after {
     backdrop-filter: blur(18px);
 }
 
+/* Future theme topbar and friends bar: translucent dark navy background, soft blue border */
 .topbar,
 .friends-bar {
     background: rgba(8, 14, 28, 0.72);
@@ -154,6 +164,7 @@ body::after {
     backdrop-filter: blur(18px);
 }
 
+/* Future theme headings & accent labels: cyan-to-blue-to-violet gradient text */
 .logo h2,
 .welcome-section h1,
 .section-heading h2,
@@ -170,6 +181,7 @@ body::after {
     color: transparent;
 }
 
+/* Future theme links, friend chips, and action cards: ice-white text (#eef7ff) */
 .sidebar a,
 .friend-row a,
 .friend-chip,
@@ -179,10 +191,12 @@ body::after {
     color: var(--future-text);
 }
 
+/* Sidebar link default border: transparent */
 .sidebar a {
     border: 1px solid transparent;
 }
 
+/* Sidebar links & action cards on hover: faint cyan-to-violet gradient fill, soft blue border, cyan text (#27d8ff) */
 .sidebar a:hover,
 .action-card:hover {
     background: linear-gradient(135deg, rgba(39, 216, 255, 0.14), rgba(138, 79, 255, 0.16));
@@ -191,6 +205,7 @@ body::after {
     box-shadow: 0 8px 28px rgba(47, 124, 255, 0.12);
 }
 
+/* Future theme body text & form labels (including Reader Username/Password): muted steel-blue (#9db3ca) */
 p,
 label,
 .login-card p,
@@ -203,6 +218,7 @@ label,
     color: var(--future-muted);
 }
 
+/* Future theme cards, login card, chat bubbles, and alerts: translucent slate-blue fill, soft blue border */
 .card,
 .login-card,
 .stat-card,
@@ -235,6 +251,7 @@ label,
     overflow: hidden;
 }
 
+/* Animated light sweep across the login card: translucent cyan shine */
 .login-card::before {
     content: '';
     position: absolute;
@@ -252,12 +269,14 @@ label,
     70%, 100% { left: calc(100% + 220px); }
 }
 
+/* Future theme main card headings: ice-white text (#eef7ff) */
 .login-card h1,
 .section-heading h2,
 .welcome-section h1 {
     color: var(--future-text);
 }
 
+/* Future theme buttons: blue-to-violet gradient fill, light cyan border, white text (#ffffff) */
 button,
 .button {
     border: 1px solid rgba(129, 220, 255, 0.42);
@@ -268,12 +287,14 @@ button,
     font-weight: 600;
 }
 
+/* Future theme buttons on hover: cyan-to-blue gradient fill, cyan glow shadow */
 button:hover,
 .button:hover {
     background: linear-gradient(100deg, var(--future-cyan), var(--future-blue));
     box-shadow: 0 10px 30px rgba(39, 216, 255, 0.28);
 }
 
+/* Future theme text inputs, dropdowns, and textareas: dark navy fill, ice-white text, soft blue border */
 input,
 select,
 textarea {
@@ -282,6 +303,7 @@ textarea {
     border: 1px solid var(--future-border);
 }
 
+/* Future theme input focus ring: bright cyan border and faint cyan glow */
 input:focus,
 select:focus,
 textarea:focus {
@@ -290,6 +312,7 @@ textarea:focus {
     box-shadow: 0 0 0 3px rgba(39, 216, 255, 0.1);
 }
 
+/* Card borders on hover: brighter translucent cyan */
 .friend-chip:hover,
 .action-card:hover,
 .card:hover,
@@ -298,15 +321,18 @@ textarea:focus {
     border-color: rgba(39, 216, 255, 0.48);
 }
 
+/* Sent chat messages: blue-to-violet gradient background, white text (#ffffff) */
 .chat-message.sent {
     background: linear-gradient(135deg, var(--future-blue), var(--future-violet));
     color: #ffffff;
 }
 
+/* Received chat messages: ice-white text (#eef7ff) */
 .chat-message.received {
     color: var(--future-text);
 }
 
+/* Dividers/borders on chat form, friend rows, book items, and login footer: soft blue border */
 .chat-form,
 .friend-row,
 .book-item,
@@ -316,11 +342,13 @@ login-footer,
     border-color: var(--future-border);
 }
 
+/* Online status dot: bright cyan with glowing cyan shadow */
 .presence-dot.online {
     background: var(--future-cyan);
     box-shadow: 0 0 12px rgba(39, 216, 255, 0.9);
 }
 
+/* Danger/delete buttons and notification badges: pink-to-purple gradient, white text */
 .danger-button,
 .remove,
 .nav-count {
@@ -328,6 +356,7 @@ login-footer,
     color: #ffffff;
 }
 
+/* Flash alert left accent bars: cyan (success), pink-red (error), amber-yellow (warning) */
 .flash.success { border-left-color: var(--future-cyan); }
 .flash.error { border-left-color: #ff4d8d; }
 .flash.warning { border-left-color: #ffc857; }
@@ -341,38 +370,44 @@ login-footer,
 }
 
 /* LIGHT THEME */
+/* Light theme color variables */
 :root {
-    --light-bg: #f7f8fc;
-    --light-sidebar: #ffffff;
-    --light-panel: #ffffff;
-    --light-panel-alt: #f1f3f8;
-    --light-border: #dde2ec;
-    --light-text: #20242d;
-    --light-muted: #667085;
-    --light-accent: #7c3aed;
-    --light-accent-hover: #6d28d9;
+    --light-bg: #f7f8fc;            /* Very light cool gray-blue page background */
+    --light-sidebar: #ffffff;       /* White sidebar/topbar */
+    --light-panel: #ffffff;         /* White card background */
+    --light-panel-alt: #f1f3f8;     /* Soft light gray secondary surface */
+    --light-border: #dde2ec;        /* Light gray-blue border */
+    --light-text: #20242d;          /* Dark charcoal primary text */
+    --light-muted: #667085;         /* Medium slate-gray secondary text */
+    --light-accent: #7c3aed;        /* Vibrant purple accent */
+    --light-accent-hover: #6d28d9;  /* Darker purple hover accent */
 }
 
+/* Light theme page background (#f7f8fc) and dark charcoal text (#20242d) */
 body {
     background: var(--light-bg);
     color: var(--light-text);
 }
 
+/* Light theme sidebar, topbar, and friends bar: pure white (#ffffff) */
 .sidebar,
 .topbar,
 .friends-bar {
     background: var(--light-sidebar);
 }
 
+/* Light theme sidebar right border: light gray-blue (#dde2ec) */
 .sidebar {
     border-right: 1px solid var(--light-border);
 }
 
+/* Light theme topbar and friends bar borders: light gray-blue (#dde2ec) */
 .topbar,
 .friends-bar {
     border-color: var(--light-border);
 }
 
+/* Light theme links, friend chips, and action cards: dark charcoal text (#20242d) */
 .sidebar a,
 .friend-row a,
 .friend-chip,
@@ -380,12 +415,14 @@ body {
     color: var(--light-text);
 }
 
+/* Light theme links & action cards on hover: light gray background (#f1f3f8), purple text (#7c3aed) */
 .sidebar a:hover,
 .action-card:hover {
     background: var(--light-panel-alt);
     color: var(--light-accent);
 }
 
+/* Light theme headings, ratings, and accent labels: purple text (#7c3aed) */
 .logo h2,
 .account-label,
 .card h2,
@@ -399,6 +436,7 @@ body {
     color: var(--light-accent);
 }
 
+/* Light theme paragraphs and form labels (including Reader Username/Password): slate-gray (#667085) */
 p,
 label,
 .login-card p,
@@ -410,6 +448,7 @@ label,
     color: var(--light-muted);
 }
 
+/* Light theme cards and login card: white background (#ffffff), light gray border (#dde2ec) */
 .card,
 .login-card,
 .stat-card,
@@ -420,16 +459,19 @@ label,
     border: 1px solid var(--light-border);
 }
 
+/* Light theme login card shadow: subtle dark gray */
 .login-card {
     box-shadow: 0 15px 45px rgba(31, 41, 55, 0.12);
 }
 
+/* Light theme main headings: dark charcoal (#20242d) */
 .login-card h1,
 .section-heading h2,
 .welcome-section h1 {
     color: var(--light-text);
 }
 
+/* Light theme button, badge, and sent message text: white (#ffffff) */
 button,
 .button,
 .friend-chip,
@@ -438,16 +480,19 @@ button,
     color: #ffffff;
 }
 
+/* Light theme buttons: purple background (#7c3aed) */
 button,
 .button {
     background: var(--light-accent);
 }
 
+/* Light theme buttons on hover: darker purple (#6d28d9) */
 button:hover,
 .button:hover {
     background: var(--light-accent-hover);
 }
 
+/* Light theme form inputs: white background (#ffffff), dark charcoal text (#20242d), light gray border */
 input,
 select,
 textarea {
@@ -456,24 +501,29 @@ textarea {
     border: 1px solid var(--light-border);
 }
 
+/* Light theme input placeholder text: soft gray (#98a2b3) */
 input::placeholder,
 textarea::placeholder {
     color: #98a2b3;
 }
 
+/* Light theme flash message background: soft light gray (#f1f3f8) */
 .flash {
     background: #f1f3f8;
 }
 
+/* Light theme friend chips & received chat bubbles: soft light gray (#f1f3f8) */
 .friend-chip,
 .chat-message.received {
     background: var(--light-panel-alt);
 }
 
+/* Light theme sent chat bubbles: purple (#7c3aed) */
 .chat-message.sent {
     background: var(--light-accent);
 }
 
+/* Light theme borders for chat form, friend rows, book items, and login footer: light gray (#dde2ec) */
 .chat-form,
 .friend-row,
 .book-item,
@@ -481,6 +531,7 @@ textarea::placeholder {
     border-color: var(--light-border);
 }
 
+/* Light theme danger/delete buttons: red background (#dc2626), white text */
 .danger-button,
 .remove {
     background: #dc2626;
@@ -488,13 +539,17 @@ textarea::placeholder {
 }
 
 /* SELECTABLE SETTINGS THEMES */
+
+/* ORIGINAL THEME: page background dark charcoal (#10131c) with faint violet glow, off-white text (#f1f1f1) */
 html[data-theme="original"] body {
     background: radial-gradient(circle at 20% 10%, rgba(139,92,246,.12), transparent 28%), #10131c;
     color: #f1f1f1;
 }
+/* ORIGINAL THEME: sidebar/topbar/friends bar dark slate (#171c29), off-white text, dark gray border (#292f40) */
 html[data-theme="original"] .sidebar,
 html[data-theme="original"] .topbar,
 html[data-theme="original"] .friends-bar { background:#171c29; color:#f1f1f1; border-color:#292f40; }
+/* ORIGINAL THEME: cards & panels dark blue-slate (#1b2232), off-white text (#f1f1f1), slate border (#30394e) */
 html[data-theme="original"] .card,
 html[data-theme="original"] .login-card,
 html[data-theme="original"] .stat-card,
@@ -509,6 +564,7 @@ html[data-theme="original"] .settings-stat,
 html[data-theme="original"] .theme-option {
     background:#1b2232; color:#f1f1f1; border-color:#30394e;
 }
+/* ORIGINAL THEME: paragraphs & labels (including Reader Username/Password) soft lavender-gray (#b9bfd0) */
 html[data-theme="original"] p,
 html[data-theme="original"] label,
 html[data-theme="original"] .settings-description,
@@ -516,22 +572,27 @@ html[data-theme="original"] .theme-detail,
 html[data-theme="original"] .settings-stat span,
 html[data-theme="original"] .muted,
 html[data-theme="original"] .friends-empty { color:#b9bfd0; }
+/* ORIGINAL THEME: headings and bold stat text white (#ffffff) */
 html[data-theme="original"] h1,
 html[data-theme="original"] h2,
 html[data-theme="original"] h3,
 html[data-theme="original"] .theme-name,
 html[data-theme="original"] .settings-stat strong { color:#ffffff; }
+/* ORIGINAL THEME: logo & accent labels soft purple (#a78bfa) */
 html[data-theme="original"] .logo h2,
 html[data-theme="original"] .friends-bar-title,
 html[data-theme="original"] .friends-add,
 html[data-theme="original"] .account-label,
 html[data-theme="original"] .settings-label { color:#a78bfa; }
+/* ORIGINAL THEME: inputs/selects/textareas deep navy (#111725), white text, slate border (#39435a) */
 html[data-theme="original"] input,
 html[data-theme="original"] select,
 html[data-theme="original"] textarea { background:#111725; color:#ffffff; border-color:#39435a; }
+/* ORIGINAL THEME: buttons violet (#8b5cf6) with white text */
 html[data-theme="original"] button,
 html[data-theme="original"] .button { background:#8b5cf6; color:#ffffff; border-color:#8b5cf6; }
 
+/* BLUE THEME: page background deep midnight-blue gradient with cyan/indigo glows, near-white text (#f4faff) */
 html[data-theme="blue"] body {
     background:
         radial-gradient(circle at 16% 18%, rgba(37,180,255,.24), transparent 25%),
@@ -539,6 +600,7 @@ html[data-theme="blue"] body {
         linear-gradient(145deg,#050a18,#08142d,#10164a);
     color:#f4faff;
 }
+/* BLUE THEME: sidebar/topbar/friends bar shimmering dark-to-royal blue gradient, sky-blue border, near-white text */
 html[data-theme="blue"] .sidebar,
 html[data-theme="blue"] .topbar,
 html[data-theme="blue"] .friends-bar {
@@ -548,6 +610,7 @@ html[data-theme="blue"] .friends-bar {
     color:#f7fbff;
     animation:settingsShimmer 10s ease-in-out infinite alternate;
 }
+/* BLUE THEME: cards & panels shimmering navy/royal/cyan/indigo gradient, pale white text, sky-blue border */
 html[data-theme="blue"] .card,
 html[data-theme="blue"] .login-card,
 html[data-theme="blue"] .stat-card,
@@ -567,6 +630,7 @@ html[data-theme="blue"] .theme-option {
     box-shadow:inset 0 1px rgba(255,255,255,.18),0 16px 42px rgba(14,100,217,.20);
     animation:settingsShimmer 8s ease-in-out infinite alternate;
 }
+/* BLUE THEME: paragraphs & labels (including Reader Username/Password) pale ice blue (#d9ecff) */
 html[data-theme="blue"] p,
 html[data-theme="blue"] label,
 html[data-theme="blue"] .settings-description,
@@ -575,21 +639,25 @@ html[data-theme="blue"] .settings-stat span,
 html[data-theme="blue"] .muted,
 html[data-theme="blue"] .friends-empty,
 html[data-theme="blue"] .account-details span { color:#d9ecff; }
+/* BLUE THEME: headings and bold stat text white (#ffffff) */
 html[data-theme="blue"] h1,
 html[data-theme="blue"] h2,
 html[data-theme="blue"] h3,
 html[data-theme="blue"] .theme-name,
 html[data-theme="blue"] .settings-stat strong,
 html[data-theme="blue"] .account-details strong { color:#ffffff; }
+/* BLUE THEME: sidebar links, friend chips, and action cards ice-white (#eff8ff) */
 html[data-theme="blue"] .sidebar a,
 html[data-theme="blue"] .friend-row a,
 html[data-theme="blue"] .friend-chip,
 html[data-theme="blue"] .action-card,
 html[data-theme="blue"] .friends-add,
 html[data-theme="blue"] .friends-bar-title { color:#eff8ff; }
+/* BLUE THEME: hover state for links/cards translucent cyan fill, white text */
 html[data-theme="blue"] .sidebar a:hover,
 html[data-theme="blue"] .action-card:hover,
 html[data-theme="blue"] .friend-chip:hover { background:rgba(37,180,255,.22); color:#ffffff; }
+/* BLUE THEME: inputs shimmering dark-to-medium blue gradient, white text, bright sky-blue border */
 html[data-theme="blue"] input,
 html[data-theme="blue"] select,
 html[data-theme="blue"] textarea {
@@ -599,8 +667,10 @@ html[data-theme="blue"] textarea {
     border-color:rgba(94,184,255,.62);
     animation:settingsShimmer 8s ease-in-out infinite alternate;
 }
+/* BLUE THEME: input placeholder text soft light blue (#b8d7f5) */
 html[data-theme="blue"] input::placeholder,
 html[data-theme="blue"] textarea::placeholder { color:#b8d7f5; }
+/* BLUE THEME: buttons, sent messages, and badges shimmering cyan/blue/indigo gradient, white text */
 html[data-theme="blue"] button,
 html[data-theme="blue"] .button,
 html[data-theme="blue"] .chat-message.sent,
@@ -611,10 +681,14 @@ html[data-theme="blue"] .nav-count {
     border:1px solid rgba(147,211,255,.68);
     animation:settingsShimmer 5s ease-in-out infinite alternate;
 }
+/* BLUE THEME: settings section label bright sky blue (#8ed7ff) */
 html[data-theme="blue"] .settings-label { color:#8ed7ff; }
+/* BLUE THEME: danger label pale pink (#ffd2e3) */
 html[data-theme="blue"] .danger-label { color:#ffd2e3; }
+/* BLUE THEME: danger panel & delete button border pink */
 html[data-theme="blue"] .danger-panel,
 html[data-theme="blue"] .delete-account-button { border-color:rgba(255,129,174,.72); }
+/* BLUE THEME: delete account button pink-to-violet gradient */
 html[data-theme="blue"] .delete-account-button { background:linear-gradient(115deg,#ff6f9f,#d85cba,#7b61ff); }
 
 @keyframes settingsShimmer {
@@ -630,7 +704,7 @@ html[data-theme="blue"] .delete-account-button { background:linear-gradient(115d
 }
 
 /* SIDEBAR */
-
+/* Base sidebar: dark slate (#171c29) with dark gray right border (#292f40) */
 .sidebar {
     width: 250px;
     background: #171c29;
@@ -645,6 +719,7 @@ html[data-theme="blue"] .delete-account-button { background:linear-gradient(115d
     margin-bottom: 45px;
 }
 
+/* Base logo heading: soft purple (#a78bfa) */
 .logo h2 {
     color: #a78bfa;
     font-size: 23px;
@@ -656,6 +731,7 @@ html[data-theme="blue"] .delete-account-button { background:linear-gradient(115d
     gap: 12px;
 }
 
+/* Base sidebar links: soft lavender-gray (#b9bfd0) */
 .sidebar a {
     text-decoration: none;
     color: #b9bfd0;
@@ -664,6 +740,7 @@ html[data-theme="blue"] .delete-account-button { background:linear-gradient(115d
     transition: 0.2s;
 }
 
+/* Base sidebar links on hover: dark gray background (#292f40), white text (#ffffff) */
 .sidebar a:hover {
     background: #292f40;
     color: #ffffff;
@@ -680,6 +757,7 @@ html[data-theme="blue"] .delete-account-button { background:linear-gradient(115d
     min-width: 0;
 }
 
+/* Base topbar: dark slate (#171c29) with dark gray bottom border (#292f40) */
 .topbar {
     height: 85px;
     background: #171c29;
@@ -694,6 +772,7 @@ html[data-theme="blue"] .delete-account-button { background:linear-gradient(115d
     font-size: 21px;
 }
 
+/* Base account label: soft purple (#a78bfa) */
 .account-label {
     color: #a78bfa;
     font-size: 14px;
@@ -710,6 +789,7 @@ h1, h2, h3 {
     margin-bottom: 18px;
 }
 
+/* Base paragraphs: soft lavender-gray (#b9bfd0) */
 p {
     color: #b9bfd0;
     line-height: 1.6;
@@ -717,7 +797,7 @@ p {
 }
 
 /* CARDS */
-
+/* Base card: dark blue-slate (#1b2232) with slate border (#30394e) */
 .card {
     background: #1b2232;
     border: 1px solid #30394e;
@@ -726,12 +806,13 @@ p {
     margin-bottom: 25px;
 }
 
+/* Base card heading: soft purple (#a78bfa) */
 .card h2 {
     color: #a78bfa;
 }
 
 /* BUTTONS */
-
+/* Base buttons: violet background (#8b5cf6), white text */
 button, .button {
     background: #8b5cf6;
     color: white;
@@ -745,12 +826,13 @@ button, .button {
     transition: 0.2s;
 }
 
+/* Base buttons on hover: darker violet (#7044d5) */
 button:hover, .button:hover {
     background: #7044d5;
 }
 
 /* FORMS */
-
+/* Base inputs/selects/textareas: deep navy (#111725), slate border (#39435a), white text */
 input, select, textarea {
     width: 100%;
     padding: 13px;
@@ -761,13 +843,14 @@ input, select, textarea {
     color: white;
 }
 
+/* Base form labels: light cool gray (#cbd0df) */
 label {
     color: #cbd0df;
     display: block;
 }
 
 /* FLASH MESSAGES */
-
+/* Base flash box: slate-blue (#252d40) */
 .flash {
     padding: 15px;
     margin-bottom: 20px;
@@ -775,6 +858,7 @@ label {
     background: #252d40;
 }
 
+/* Base flash left borders: green (#22c55e), red (#ef4444), yellow (#eab308) */
 .flash.success {
     border-left: 4px solid #22c55e;
 }
@@ -788,7 +872,7 @@ label {
 }
 
 /* BOOKS */
-
+/* Base book item card: dark blue-gray (#20283a) */
 .book-item {
     padding: 18px;
     background: #20283a;
@@ -840,6 +924,7 @@ label {
     min-height: 75vh;
 }
 
+/* Base login card: dark blue-slate (#1b2232), slate border (#343c52), dark drop shadow */
 .login-card {
     background: #1b2232;
     border: 1px solid #343c52;
@@ -856,12 +941,14 @@ label {
     margin-bottom: 20px;
 }
 
+/* Base login card title: white (#ffffff) */
 .login-card h1 {
     font-size: 30px;
     color: #ffffff;
     margin-bottom: 15px;
 }
 
+/* Base login card description: muted blue-gray (#aab2c5) */
 .login-card p {
     color: #aab2c5;
     margin-bottom: 25px;
@@ -886,6 +973,7 @@ label {
     margin-top: 5px;
 }
 
+/* Base login footer top divider: slate border (#343c52) */
 .login-footer {
     border-top: 1px solid #343c52;
     margin-top: 30px;
@@ -904,11 +992,13 @@ label {
     margin-bottom: 35px;
 }
 
+/* Base welcome heading: white (#ffffff) */
 .welcome-section h1 {
     font-size: 32px;
     color: #ffffff;
 }
 
+/* Base welcome subtitle: muted blue-gray (#aab2c5) */
 .welcome-section p {
     color: #aab2c5;
 }
@@ -922,6 +1012,7 @@ label {
     margin-bottom: 40px;
 }
 
+/* Base stat card: dark blue-slate (#1b2232), slate border (#30394e) */
 .stat-card {
     background: #1b2232;
     border: 1px solid #30394e;
@@ -934,11 +1025,13 @@ label {
     margin-bottom: 15px;
 }
 
+/* Base stat card label: muted blue-gray (#aab2c5) */
 .stat-card h3 {
     color: #aab2c5;
     font-size: 15px;
 }
 
+/* Base stat card number: soft purple (#a78bfa) */
 .stat-card h1 {
     color: #a78bfa;
     font-size: 36px;
@@ -950,6 +1043,7 @@ label {
     margin: 35px 0 20px;
 }
 
+/* Base section heading: white (#ffffff) */
 .section-heading h2 {
     color: #ffffff;
     margin-bottom: 8px;
@@ -964,6 +1058,7 @@ label {
     margin-bottom: 40px;
 }
 
+/* Base action card: dark blue-slate (#1b2232), slate border (#30394e), white text */
 .action-card {
     background: #1b2232;
     border: 1px solid #30394e;
@@ -974,6 +1069,7 @@ label {
     transition: 0.2s;
 }
 
+/* Base action card hover: violet border (#8b5cf6), slightly lighter slate background (#232b3e) */
 .action-card:hover {
     border-color: #8b5cf6;
     transform: translateY(-3px);
@@ -984,6 +1080,7 @@ label {
     font-size: 30px;
 }
 
+/* Base action card title: soft purple (#a78bfa) */
 .action-card h3 {
     margin-top: 15px;
     color: #a78bfa;
@@ -995,7 +1092,7 @@ label {
 }
 
 /* BOOK RATINGS */
-
+/* Book star rating color: gold/amber (#fbbf24) */
 .book-rating {
     color: #fbbf24;
     white-space: nowrap;
@@ -1019,7 +1116,7 @@ label {
 }
 
 /* FRIENDS AND CHAT */
-
+/* Base friends bar: very dark navy (#131825), dark gray bottom border (#292f40) */
 .friends-bar {
     min-height: 58px;
     background: #131825;
@@ -1030,6 +1127,7 @@ label {
     padding: 9px 40px;
 }
 
+/* Base friends bar title: soft purple (#a78bfa) */
 .friends-bar-title {
     color: #a78bfa;
     font-weight: 700;
@@ -1043,6 +1141,7 @@ label {
     overflow-x: auto;
 }
 
+/* Base friend chip pill: dark blue-gray (#20283a), slate border (#30394e), off-white text (#f1f1f1) */
 .friend-chip {
     display: inline-flex;
     align-items: center;
@@ -1056,21 +1155,25 @@ label {
     white-space: nowrap;
 }
 
+/* Base friend chip hover border: violet (#8b5cf6) */
 .friend-chip:hover {
     border-color: #8b5cf6;
 }
 
+/* Muted/empty friends text: cool gray (#939bb0) */
 .friends-empty,
 .muted {
     color: #939bb0;
 }
 
+/* "Add friend" link: soft purple (#a78bfa) */
 .friends-add {
     color: #a78bfa;
     text-decoration: none;
     white-space: nowrap;
 }
 
+/* Default presence dot: medium gray (#747b8c) */
 .presence-dot {
     width: 9px;
     height: 9px;
@@ -1080,11 +1183,13 @@ label {
     background: #747b8c;
 }
 
+/* Online presence dot: bright green (#22c55e) with cyan glow shadow */
 .presence-dot.online {
     background: #22c55e;
     box-shadow: 0 0 12px rgba(39, 216, 255, 0.9);
 }
 
+/* Offline presence dot: medium gray (#747b8c) */
 .presence-dot.offline {
     background: #747b8c;
 }
@@ -1102,6 +1207,7 @@ label {
     white-space: nowrap;
 }
 
+/* Base friend row bottom border: slate (#30394e) */
 .friend-row {
     min-height: 62px;
     display: flex;
@@ -1116,6 +1222,7 @@ label {
     border-bottom: none;
 }
 
+/* Base friend row link text: off-white (#f1f1f1) */
 .friend-row a {
     color: #f1f1f1;
     text-decoration: none;
@@ -1131,10 +1238,12 @@ label {
     margin: 0;
 }
 
+/* Base danger button: muted dark red (#9c4545) */
 .danger-button {
     background: #9c4545;
 }
 
+/* Base nav notification count badge: bright red (#ef4444) */
 .nav-count {
     background: #ef4444;
     border-radius: 999px;
@@ -1142,6 +1251,7 @@ label {
     font-size: 12px;
 }
 
+/* Base chat card: dark blue-slate (#1b2232), slate border (#30394e) */
 .chat-card {
     background: #1b2232;
     border: 1px solid #30394e;
@@ -1159,6 +1269,7 @@ label {
     gap: 12px;
 }
 
+/* Base chat message bubble: slate-gray (#2a3347) */
 .chat-message {
     max-width: 72%;
     padding: 11px 14px;
@@ -1166,6 +1277,7 @@ label {
     background: #2a3347;
 }
 
+/* Base sent chat message bubble: dark violet (#7044d5) */
 .chat-message.sent {
     align-self: flex-end;
     background: #7044d5;
@@ -1175,6 +1287,7 @@ label {
     align-self: flex-start;
 }
 
+/* Base chat timestamp text: light cool gray (#cbd0df) */
 .chat-message small {
     display: block;
     margin-top: 6px;
@@ -1186,6 +1299,7 @@ label {
     margin: auto;
 }
 
+/* Base chat input form top border: slate (#30394e) */
 .chat-form {
     display: flex;
     gap: 10px;
@@ -1202,10 +1316,12 @@ label {
 }
 
 /* SHIMMERING LIGHT-GREEN SURFACES */
+/* Variable for shimmering mint-green to lime-yellow gradient */
 :root {
     --shimmer-green: linear-gradient(115deg, #effff7 0%, #caffdf 22%, #85efb1 48%, #efffbf 72%, #b9f5df 100%);
 }
 
+/* Green theme cards, panels, chips, and flash alerts: shimmering mint/lime gradient, soft mint border, dark forest-green text (#183a2d) */
 .card,
 .login-card,
 .stat-card,
@@ -1226,6 +1342,7 @@ label {
     animation: greenSurfaceShimmer 9s ease-in-out infinite alternate;
 }
 
+/* Green theme sidebar, topbar, and friends bar: shimmering pale green/mint gradient, dark green text (#183a2d) */
 .sidebar,
 .topbar,
 .friends-bar {
@@ -1237,6 +1354,7 @@ label {
     animation: greenSurfaceShimmer 12s ease-in-out infinite alternate;
 }
 
+/* Green theme links and body text inside cards: muted forest green (#315848) */
 .sidebar a,
 .friend-row a,
 .friend-chip,
@@ -1252,6 +1370,7 @@ label {
     color: #315848;
 }
 
+/* Green theme hover states for links/cards: bright mint-to-lime gradient, emerald text (#176b48) */
 .sidebar a:hover,
 .action-card:hover,
 .friend-chip:hover {
@@ -1262,6 +1381,7 @@ label {
     animation: greenSurfaceShimmer 5s ease-in-out infinite alternate;
 }
 
+/* Green theme headings & accent labels: dark emerald-to-olive gradient text */
 .logo h2,
 .welcome-section h1,
 .section-heading h2,
@@ -1277,10 +1397,12 @@ label {
     background-clip: text;
 }
 
+/* Green theme animated shine sweep across login card: translucent white */
 .login-card::before {
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.82), transparent);
 }
 
+/* Green theme inputs/selects/textareas: shimmering pale mint gradient, dark green text (#234936), mint border */
 input,
 select,
 textarea,
@@ -1293,11 +1415,13 @@ textarea,
     animation: greenSurfaceShimmer 8s ease-in-out infinite alternate;
 }
 
+/* Green theme input placeholder text: sage green (#6b927e) */
 input::placeholder,
 textarea::placeholder {
     color: #6b927e;
 }
 
+/* Green theme input focus ring: soft mint border and glow */
 input:focus,
 select:focus,
 textarea:focus {
@@ -1305,6 +1429,7 @@ textarea:focus {
     box-shadow: 0 0 0 3px rgba(116, 221, 169, 0.18);
 }
 
+/* Green theme buttons, sent messages, and nav badges: shimmering mint-to-lime gradient, dark green text (#17432f) */
 button,
 .button,
 .chat-message.sent,
@@ -1317,6 +1442,7 @@ button,
     animation: greenSurfaceShimmer 6s ease-in-out infinite alternate;
 }
 
+/* Green theme buttons on hover: brighter mint-to-lime gradient, emerald text (#176b48) */
 button:hover,
 .button:hover {
     background: linear-gradient(115deg, #effff5, #82e8ad, #dfff8f);
@@ -1324,6 +1450,7 @@ button:hover,
     color: #176b48;
 }
 
+/* Green theme timestamps, login heading, and section headings: muted forest green (#315848) */
 .chat-message small,
 .login-card h1,
 .chat-empty,
@@ -1331,6 +1458,7 @@ button:hover,
     color: #315848;
 }
 
+/* Green theme danger/remove buttons: pastel pink-cream-green gradient, burgundy text (#8b3450), soft rose border */
 .danger-button,
 .remove {
     background: linear-gradient(115deg, #ffd7df, #ffecb5, #d7ffc9);
@@ -1346,14 +1474,18 @@ button:hover,
 }
 
 /* STANDALONE PAGE THEME VISIBILITY */
+/* Original theme forced overrides: dark background (#10131c), off-white text (#f1f1f1) */
 html[data-theme="original"] body { background:#10131c !important; color:#f1f1f1 !important; }
+/* Original theme standalone panels: dark blue-slate (#1b2232), off-white text, slate border (#30394e) */
 html[data-theme="original"] header,
 html[data-theme="original"] .panel,
 html[data-theme="original"] main,
 html[data-theme="original"] label.option,
 html[data-theme="original"] .flash { background:#1b2232 !important; color:#f1f1f1 !important; border-color:#30394e !important; }
 
+/* Blue theme forced overrides: dark navy gradient background, near-white text (#f8fbff) */
 html[data-theme="blue"] body { background:linear-gradient(145deg,#050a18,#08142d,#10164a) !important; color:#f8fbff !important; }
+/* Blue theme standalone cards & panels: shimmering navy/blue/cyan/indigo gradient, white text, sky-blue border */
 html[data-theme="blue"] header,
 html[data-theme="blue"] .panel,
 html[data-theme="blue"] label.option,
@@ -1372,18 +1504,21 @@ html[data-theme="blue"] .book-synopsis {
     border-color:rgba(94,184,255,.48) !important;
     animation:settingsShimmer 8s ease-in-out infinite alternate;
 }
+/* Blue theme forced paragraphs & labels (including Reader Username/Password): pale ice blue (#d9ecff) */
 html[data-theme="blue"] p,
 html[data-theme="blue"] label,
 html[data-theme="blue"] .analysis-description,
 html[data-theme="blue"] .dna-label,
 html[data-theme="blue"] .recommendations-page .author,
 html[data-theme="blue"] .recommendations-page ul { color:#d9ecff !important; }
+/* Blue theme forced headings & links: white (#ffffff) */
 html[data-theme="blue"] h1,
 html[data-theme="blue"] h2,
 html[data-theme="blue"] h3,
 html[data-theme="blue"] h4,
 html[data-theme="blue"] header h1,
 html[data-theme="blue"] a { color:#ffffff !important; }
+/* Blue theme forced inputs: dark-to-medium blue gradient, white text, sky-blue border */
 html[data-theme="blue"] input,
 html[data-theme="blue"] select,
 html[data-theme="blue"] textarea {
@@ -1391,12 +1526,14 @@ html[data-theme="blue"] textarea {
     color:#ffffff !important;
     border-color:rgba(94,184,255,.62) !important;
 }
+/* Blue theme forced buttons: cyan/blue/indigo gradient, white text */
 html[data-theme="blue"] button {
     background:linear-gradient(115deg,#1c93df,#25b4ff,#6366f1,#4ecbff) !important;
     color:#ffffff !important;
 }
 
 /* THEME-CONSISTENT DROPDOWN MENUS */
+/* Original theme inputs & dropdown options: deep navy (#111725), off-white text (#f1f1f1), slate border (#39435a) */
 html[data-theme="original"] select,
 html[data-theme="original"] select option,
 html[data-theme="original"] input,
@@ -1406,6 +1543,7 @@ html[data-theme="original"] textarea {
     border-color:#39435a !important;
 }
 
+/* Green theme inputs & dropdown options: pale mint (#effff7), dark forest-green text (#183a2d), mint border (#75dca6) */
 html[data-theme="green"] select,
 html[data-theme="green"] select option,
 html[data-theme="green"] input,
@@ -1415,6 +1553,7 @@ html[data-theme="green"] textarea {
     border-color:#75dca6 !important;
 }
 
+/* Blue theme inputs & dropdown options: royal navy (#0b2e68), white text (#ffffff), sky-blue border (#5eb8ff) */
 html[data-theme="blue"] select,
 html[data-theme="blue"] select option,
 html[data-theme="blue"] input,
@@ -1424,6 +1563,7 @@ html[data-theme="blue"] textarea {
     border-color:#5eb8ff !important;
 }
 
+/* Explicit dropdown option colors per theme (blue: #0b2e68 / white; original: #111725 / #f1f1f1; green: #effff7 / #183a2d) */
 html[data-theme="blue"] select option {
     background:#0b2e68;
     color:#ffffff;
