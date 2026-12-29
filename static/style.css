@@ -10,7 +10,7 @@ body {
     overflow-x: hidden;
     font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
     background:
-        radial-gradient(circle at 15% 20%, rgba(39, 216, 255, 0.12), transparent 24%),
+        radial-gradient(circle at 15% 20%, rgba(100, 100, 100, 0.70), transparent 24%), /*39, 216, 255, 0.12*/
         radial-gradient(circle at 85% 80%, rgba(138, 79, 255, 0.16), transparent 28%),
         linear-gradient(145deg, #050914 0%, #0a1020 55%, #11102b 100%);
     color: #eef7ff;
