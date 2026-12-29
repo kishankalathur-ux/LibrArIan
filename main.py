@@ -88,10 +88,18 @@ def social_context():
     }
 
 
+import sqlite3
+from flask import session
+
 @app.before_request
 def keep_reader_present():
-    if logged_in():
-        update_presence(session["reader_id"])
+    reader_id = session.get("reader_id")
+    if reader_id:
+        try:
+            update_presence(reader_id)
+        except sqlite3.IntegrityError:
+            # Database was reset or user was deleted; clear the stale session
+            session.pop("reader_id", None)
 
 
 # --------------------------------------------------
