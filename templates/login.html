@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Welcome | LibrArIan{% endblock %}
@@ -35,6 +34,19 @@
                 autocomplete="username"
             >
 
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+                minlength="6"
+                maxlength="128"
+                autocomplete="current-password"
+            >
+
             <button type="submit" class="login-button">
                 Enter LibrArIan (By Kesav Kalathur)→
             </button>
@@ -43,9 +55,8 @@
 
         <div class="login-footer">
             <p>
-                New here? Simply enter a username
-                to create your reader account (eg. Kishan)
-                New readers agree to the Terms of Service: You pay $100 if your name is not Ayan
+                New here? Enter a username and password
+                to create your reader account (for example, Kishan).
             </p>
         </div>
 
@@ -54,3 +65,4 @@
 </div>
 
 {% endblock %}
+
