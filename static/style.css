@@ -549,6 +549,13 @@ html[data-theme="original"] body {
 html[data-theme="original"] .sidebar,
 html[data-theme="original"] .topbar,
 html[data-theme="original"] .friends-bar { background:#171c29; color:#f1f1f1; border-color:#292f40; }
+html[data-theme="original"] .sidebar a {
+    color: #f1f1f1; /* Bright off-white (use #ffffff for pure white) */
+}
+html[data-theme="original"] .sidebar a:hover {
+    background: #292f40;
+    color: #a78bfa;
+}
 /* ORIGINAL THEME: cards & panels dark blue-slate (#1b2232), off-white text (#f1f1f1), slate border (#30394e) */
 html[data-theme="original"] .card,
 html[data-theme="original"] .login-card,
