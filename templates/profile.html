@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibrArIan | My Library</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #111318;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #1c2029;
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 { color: #c9a76a; margin: 0; }
+
+        a { color: #c9a76a; text-decoration: none; }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .panel {
+            background: #1c2029;
+            border: 1px solid #303642;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        h2, h3 { color: #c9a76a; }
+
+        input, select {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            border: 1px solid #414957;
+            border-radius: 6px;
+            background: #111318;
+            color: white;
+        }
+
+        button {
+            background: #c9a76a;
+            color: #111318;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #e0bd7e; }
+
+        .book {
+            padding: 18px 0;
+            border-bottom: 1px solid #303642;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .book:last-child { border: none; }
+
+        .remove {
+            background: #9c4545;
+            color: white;
+        }
+
+        .flash {
+            padding: 12px;
+            background: #293b30;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LibrArIan</h1>
+    <a href="/dashboard">← Dashboard</a>
+</header>
+
+<main>
+
+    <h2>My Reading Library</h2>
+    <p>Every book you've read helps LibrArIan understand your taste.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="panel">
+
+        <h3>Add a Book</h3>
+
+        <form action="/add-book" method="POST">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Book title"
+                required
+            >
+
+            <input
+                type="text"
+                name="author"
+                placeholder="Author"
+            >
+
+            <label for="rating">Your rating</label>
+
+            <select name="rating" id="rating">
+                <option value="5">★★★★★ - 5/5</option>
+                <option value="4">★★★★ - 4/5</option>
+                <option value="3" selected>★★★ - 3/5</option>
+                <option value="2">★★ - 2/5</option>
+                <option value="1">★ - 1/5</option>
+            </select>
+
+            <button type="submit">Add to My Library</button>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h3>My Books</h3>
+
+        {% if books %}
+
+            {% for book in books %}
+
+                <div class="book">
+
+                    <div>
+                        <strong>{{ book.title }}</strong>
+                        <p>{{ book.author or "Unknown author" }}</p>
+                        <p>Rating: {{ book.rating }}/5</p>
+                    </div>
+
+                    <form
+                        action="/remove-book/{{ book.book_id }}"
+                        method="POST"
+                    >
+                        <button class="remove" type="submit">
+                            Remove
+                        </button>
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>Your library is empty. Add your first book above!</p>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

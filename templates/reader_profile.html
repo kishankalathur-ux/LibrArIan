@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile_reader.username }} | LibrArIan{% endblock %}
+{% block heading %}Reader Profile{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ profile_reader.username }}</h1>
+    {% if is_self or are_friends %}
+        <p>{{ statistics.books_rated }} books rated · Average rating {{ "%.1f"|format(statistics.average_rating) }}/5</p>
+    {% endif %}
+    {% if is_self %}
+        <a class="button" href="{{ url_for('library') }}">View my library</a>
+    {% elif are_friends %}
+        <a class="button" href="{{ url_for('chat', other_id=profile_reader.id) }}">Chat</a>
+    {% else %}
+        <form action="{{ url_for('friends') }}" method="POST">
+            <input type="hidden" name="username" value="{{ profile_reader.username }}">
+            <button type="submit">Add as friend</button>
+        </form>
+    {% endif %}
+</div>
+
+{% if is_self or are_friends %}
+    <div class="card">
+        <h2>Reading and ratings</h2>
+        {% if ratings %}
+            {% for book in ratings %}
+                <div class="book-item">
+                    <div>
+                        <h3>{{ book.title }}</h3>
+                        <p>{{ book.author or "Unknown author" }}</p>
+                    </div>
+                    <div class="book-rating">⭐ {{ book.rating }}/5</div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>This reader has not rated any books yet.</p>
+        {% endif %}
+    </div>
+{% else %}
+    <div class="card">
+        <p>Add this reader as a friend to view their reading history and ratings.</p>
+    </div>
+{% endif %}
+{% endblock %}

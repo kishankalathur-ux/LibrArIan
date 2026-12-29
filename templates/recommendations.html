@@ -1,0 +1,691 @@
+
+{% extends "base.html" %}
+
+{% block title %}Discover Books | LibrArIan{% endblock %}
+
+{% block heading %}Discover Your Next Read{% endblock %}
+
+{% block content %}
+
+<style>
+/* =================================
+   LIBRARIAN BLACK & GOLD THEME
+================================= */
+
+.recommendations-page {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    color: #eeeeee;
+}
+
+.recommendations-page h1,
+.recommendations-page h2,
+.recommendations-page h3,
+.recommendations-page h4 {
+    color: #d6b779;
+}
+
+.recommendations-page p {
+    color: #c4c4c4;
+    line-height: 1.7;
+}
+
+.welcome-section {
+    padding: 15px 5px;
+}
+
+.welcome-section h1 {
+    font-size: 30px;
+}
+
+.analysis-section,
+.dna-section,
+.reading-section {
+    background: #111111;
+    border: 1px solid #292929;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 5px;
+}
+
+.analysis-description {
+    color: #999999 !important;
+    margin-bottom: 20px;
+}
+
+.analysis-grid,
+.recommendation-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 18px;
+}
+
+.analysis-card,
+.recommendation-card {
+    border-radius: 12px;
+    padding: 22px;
+    background: #1b1b1b;
+    border: 1px solid #303030;
+}
+
+.analysis-card h3 {
+    margin-top: 0;
+}
+
+.analysis-card h2 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.dna-item {
+    margin: 20px 0;
+}
+
+.dna-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 10px;
+    color: #eeeeee;
+}
+
+.dna-bar {
+    height: 9px;
+    border-radius: 10px;
+    background: #303030;
+    overflow: hidden;
+}
+
+.dna-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+.positive-fill {
+    background: linear-gradient(
+        90deg,
+        #9270c9,
+        #c3a2ed
+    );
+}
+
+.negative-fill {
+    background: linear-gradient(
+        90deg,
+        #a94758,
+        #df7888
+    );
+}
+
+.book-analysis-card {
+    border-left: 4px solid #b895d6;
+    padding: 17px;
+    margin: 12px 0;
+    background: #1b1b1b;
+    border-radius: 8px;
+    border-top: 1px solid #303030;
+    border-right: 1px solid #303030;
+    border-bottom: 1px solid #303030;
+}
+
+.book-analysis-card strong {
+    color: #e2c68e;
+    font-size: 17px;
+}
+
+.book-analysis-card p {
+    margin: 5px 0;
+}
+
+.book-rating {
+    font-weight: bold;
+    margin: 10px 0;
+    color: #d6b779;
+}
+
+.match-score {
+    font-weight: bold;
+    color: #c5a0ed;
+    margin: 14px 0;
+    font-size: 15px;
+}
+
+.recommendation-card {
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-3px);
+    border-color: #9270c9;
+}
+
+.recommendation-card h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.recommendation-card h4 {
+    margin-top: 22px;
+    margin-bottom: 8px;
+    color: #c5a0ed;
+}
+
+.recommendation-card .author {
+    color: #b0b0b0;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.recommendation-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.recommendation-reason {
+    line-height: 1.7;
+}
+
+.recommendation-card ul {
+    padding-left: 22px;
+    color: #c4c4c4;
+    line-height: 1.9;
+}
+
+.section-label {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    background: #292033;
+    color: #c5a0ed;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.book-synopsis {
+    background: #151515;
+    border-left: 3px solid #d6b779;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.book-synopsis strong {
+    color: #d6b779;
+}
+
+.book-identity {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #353535;
+}
+
+.empty-message {
+    padding: 25px;
+    text-align: center;
+    background: #191919;
+    border-radius: 12px;
+    border: 1px solid #303030;
+}
+
+.recommendations-page .button {
+    display: inline-block;
+    margin: 8px 5px 0 0;
+    padding: 11px 18px;
+    background: #b895d6;
+    color: #101010;
+    border-radius: 7px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.recommendations-page .button:hover {
+    background: #d0b6ed;
+}
+
+.identity-warning {
+    color: #d6b779 !important;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .analysis-section,
+    .dna-section,
+    .reading-section {
+        padding: 16px;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+}
+</style>
+
+
+<div class="recommendations-page">
+
+    <!-- WELCOME -->
+
+    <div class="welcome-section">
+
+        <span class="section-label">
+            YOUR PERSONAL LITERARY DISCOVERY ENGINE
+        </span>
+
+        <h1>✨ Your Next Great Read</h1>
+
+        <p>
+            LibrArIan studies the stories you love
+            and the ones you don't, discovering
+            the literary elements that define your taste.
+        </p>
+
+    </div>
+
+
+    <!-- READING HISTORY -->
+
+    <div class="analysis-section">
+
+        <span class="section-label">
+            AI READING ANALYSIS
+        </span>
+
+        <h2>📚 Your Reading History</h2>
+
+        <p class="analysis-description">
+            Your ratings help LibrArIan understand
+            exactly what works and what doesn't
+            in the stories you read.
+        </p>
+
+        <div class="analysis-grid">
+
+            <div class="analysis-card">
+
+                <h3>❤️ Books You Enjoyed</h3>
+
+                <p>
+                    Stories that reveal your preferred
+                    characters, themes, writing styles,
+                    and storytelling techniques.
+                </p>
+
+                <h2>
+                    {{ liked_books|length if liked_books is defined else 0 }}
+                </h2>
+
+                <p>Highly rated books analyzed</p>
+
+            </div>
+
+
+            <div class="analysis-card">
+
+                <h3>💔 Books You Didn't Enjoy</h3>
+
+                <p>
+                    Stories that help identify
+                    storytelling elements you may
+                    prefer to avoid.
+                </p>
+
+                <h2>
+                    {{ disliked_books|length if disliked_books is defined else 0 }}
+                </h2>
+
+                <p>Low-rated books analyzed</p>
+
+            </div>
+
+        </div>
+
+
+        {% if liked_books or disliked_books %}
+
+            <h3>Books Included in Your Analysis</h3>
+
+            {% for book in liked_books %}
+
+                <div class="book-analysis-card">
+
+                    <strong>{{ book.title }}</strong>
+
+                    <p>
+                        By {{ book.author or "Unknown author" }}
+                    </p>
+
+                    <div class="book-rating">
+                        ❤️ Rating: {{ book.rating }}/5
+                    </div>
+
+                    <small>Positive reading experience</small>
+
+                </div>
+
+            {% endfor %}
+
+
+            {% for book in disliked_books %}
+
+                <div class="book-analysis-card">
+
+                    <strong>{{ book.title }}</strong>
+
+                    <p>
+                        By {{ book.author or "Unknown author" }}
+                    </p>
+
+                    <div class="book-rating">
+                        💔 Rating: {{ book.rating }}/5
+                    </div>
+
+                    <small>Negative reading experience</small>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+
+                <p>
+                    Your reading history hasn't been analyzed yet.
+                    Add books with ratings to your library.
+                </p>
+
+                <a href="{{ url_for('library') }}" class="button">
+                    Visit My Library
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- LITERARY DNA -->
+
+    {% if literary_dna %}
+
+        <div class="dna-section">
+
+            <span class="section-label">
+                YOUR LITERARY IDENTITY
+            </span>
+
+            <h2>🧬 Your Literary DNA</h2>
+
+            <p class="analysis-description">
+                Your literary identity is built from
+                patterns discovered in both your
+                positive and negative reading experiences.
+            </p>
+
+
+            {% if reader_identity %}
+
+                <h3>Your Reading Personality</h3>
+
+                <p>{{ reader_identity }}</p>
+
+            {% endif %}
+
+
+            <h3>❤️ What You Enjoy</h3>
+
+            {% for item in literary_dna.positive_traits %}
+
+                <div class="dna-item">
+
+                    <div class="dna-label">
+                        <strong>{{ item.name }}</strong>
+                        <span>{{ item.score }}%</span>
+                    </div>
+
+                    <div class="dna-bar">
+
+                        <div
+                            class="dna-fill positive-fill"
+                            data-score="{{ item.score }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+            <h3>💔 What You Tend to Dislike</h3>
+
+            {% for item in literary_dna.negative_traits %}
+
+                <div class="dna-item">
+
+                    <div class="dna-label">
+                        <strong>{{ item.name }}</strong>
+                        <span>{{ item.score }}%</span>
+                    </div>
+
+                    <div class="dna-bar">
+
+                        <div
+                            class="dna-fill negative-fill"
+                            data-score="{{ item.score }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+            {% if literary_dna.recommendation_strategy %}
+
+                <h3>LibrArIan's Interpretation</h3>
+
+                <p>
+                    {{ literary_dna.recommendation_strategy }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- RECOMMENDATIONS -->
+
+    <div class="reading-section">
+
+        <span class="section-label">
+            PERSONALIZED DISCOVERY
+        </span>
+
+        <h2>✨ Recommended For You</h2>
+
+        <p class="analysis-description">
+            Every recommendation should have a real
+            book title, an identifiable author,
+            and a literary explanation.
+        </p>
+
+
+        {% if recommendations %}
+
+            <div class="recommendation-grid">
+
+                {% for book in recommendations %}
+
+                    <div class="recommendation-card">
+
+                        <div class="recommendation-icon">
+                            📖
+                        </div>
+
+                        <!-- BOOK IDENTITY -->
+
+                        <div class="book-identity">
+
+                            <h2>{{ book.title }}</h2>
+
+                            <p class="author">
+                                By {{ book.author or "Author not verified" }}
+                            </p>
+
+                        </div>
+
+
+                        <!-- MATCH SCORE -->
+
+                        <div class="match-score">
+
+                            Literary match:
+                            {{ book.score|default(0) }}%
+
+                        </div>
+
+
+                        {% if book.discovery_category %}
+
+                            <span class="section-label">
+                                {{ book.discovery_category }}
+                            </span>
+
+                        {% endif %}
+
+
+                        <!-- SYNOPSIS -->
+
+                        {% if book.synopsis %}
+
+                            <div class="book-synopsis">
+
+                                <strong>About This Book</strong>
+
+                                <p>{{ book.synopsis }}</p>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- WHY IT MATCHES -->
+
+                        <h4>Why LibrArIan Recommends It</h4>
+
+                        <p class="recommendation-reason">
+                            {{ book.reason|default("Literary match explanation unavailable.") }}
+                        </p>
+
+
+                        <!-- SHARED ELEMENTS -->
+
+                        {% if book.shared_themes %}
+
+                            <h4>Shared Literary Elements</h4>
+
+                            <ul>
+
+                                {% for theme in book.shared_themes %}
+
+                                    <li>{{ theme }}</li>
+
+                                {% endfor %}
+
+                            </ul>
+
+                        {% endif %}
+
+
+                        <!-- DIFFERENCES -->
+
+                        {% if book.key_difference %}
+
+                            <h4>What Makes It Different</h4>
+
+                            <p>{{ book.key_difference }}</p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+            <div class="empty-message">
+
+                <div style="font-size: 45px;">
+                    📚
+                </div>
+
+                <h3>Your Recommendations Are Waiting!</h3>
+
+                <p>
+                    Add and rate books in your library.
+                    LibrArIan will analyze your reading
+                    history and develop your Literary DNA.
+                </p>
+
+                <a href="{{ url_for('library') }}" class="button">
+                    Visit My Library
+                </a>
+
+                <a href="{{ url_for('preferences') }}" class="button">
+                    Update Preferences
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- DNA PROGRESS BARS -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bars = document.querySelectorAll(
+        ".dna-fill[data-score]"
+    );
+
+    bars.forEach(function (bar) {
+
+        let score = Number(
+            bar.getAttribute("data-score")
+        );
+
+        if (!Number.isFinite(score)) {
+            score = 0;
+        }
+
+        score = Math.max(0, Math.min(100, score));
+
+        bar.style.width = score + "%";
+
+    });
+
+});
+</script>
+
+{% endblock %}

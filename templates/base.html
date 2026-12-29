@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}LibrArIan{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <h2>📚 LibrArIan - By Kesav Kalathur</h2>
+        </div>
+
+        {% if session.get('reader_id') %}
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('library') }}">My Library</a>
+            <a href="{{ url_for('add_book_route') }}">Add a Book</a>
+            <a href="{{ url_for('profile') }}">Reading Profile</a>
+            <a href="{{ url_for('preferences') }}">Preferences</a>
+            <a href="{{ url_for('recommendations') }}">Recommendations</a>
+            <a href="{{ url_for('friends') }}">Friends{% if unread_message_count %} <span class="nav-count">{{ unread_message_count }}</span>{% endif %}</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}">Log Out</a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h3>{% block heading %}Welcome to LibrArIan{% endblock %}</h3>
+
+            {% if session.get('reader_id') %}
+                <span class="account-label"></span>
+            {% endif %}
+        </header>
+
+        {% if session.get('reader_id') %}
+        <div class="friends-bar">
+            <div class="friends-bar-title">Friends</div>
+            <div class="friends-list">
+                {% set ns = namespace(shown=0) %}
+                {% for friend in friends_bar %}
+                    {% if friend.status == 'accepted' %}
+                        {% set ns.shown = ns.shown + 1 %}
+                        <a class="friend-chip" href="{{ url_for('chat', other_id=friend.id) }}">
+                            <span class="presence-dot {{ 'online' if friend.online else 'offline' }}"></span>
+                            <span>{{ friend.username }}</span>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+                {% if ns.shown == 0 %}
+                    <span class="friends-empty">No friends yet</span>
+                {% endif %}
+            </div>
+            <a class="friends-add" href="{{ url_for('friends') }}">Add / Manage</a>
+        </div>
+        {% endif %}
+
+        <section class="content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+{% if session.get('reader_id') %}
+<script>
+    const heartbeat = () => {
+        fetch("{{ url_for('presence_heartbeat') }}", {
+            method: "POST",
+            credentials: "same-origin"
+        }).catch(() => {});
+    };
+    heartbeat();
+    setInterval(heartbeat, 120000);
+</script>
+{% endif %}
+</body>
+</html>

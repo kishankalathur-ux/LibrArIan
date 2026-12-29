@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block title %}Welcome | LibrArIan{% endblock %}
+
+{% block heading %}Welcome to LibrArIan{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <div class="login-icon">📚</div>
+
+        <h1>Find your next great read.</h1>
+
+        <p>
+            Your personal reading companion.
+            Track your books, discover your preferences,
+            and find stories you'll love using OpenAIAPI
+        </p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label for="username">Reader Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                required
+                maxlength="50"
+                autocomplete="username"
+            >
+
+            <button type="submit" class="login-button">
+                Enter LibrArIan (By Kesav Kalathur)→
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            <p>
+                New here? Simply enter a username
+                to create your reader account (eg. Kishan)
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

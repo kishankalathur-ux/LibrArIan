@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Chat with {{ other_reader.username }} | LibrArIan{% endblock %}
+{% block heading %}Chat with {{ other_reader.username }}{% endblock %}
+
+{% block content %}
+<div class="chat-card">
+    <div class="chat-messages">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="chat-message {{ 'sent' if message.sender_id == reader.id else 'received' }}">
+                    <div>{{ message.message }}</div>
+                    <small>{{ message.created_at }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="chat-empty">No messages yet. Start the conversation.</p>
+        {% endif %}
+    </div>
+    <form class="chat-form" action="{{ url_for('chat', other_id=other_reader.id) }}" method="POST">
+        <input type="text" name="message" placeholder="Write a message..." maxlength="2000" required>
+        <button type="submit">Send</button>
+    </form>
+</div>
+<script>
+    setInterval(() => window.location.reload(), 15000);
+</script>
+{% endblock %}

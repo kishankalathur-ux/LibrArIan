@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Friends | LibrArIan{% endblock %}
+{% block heading %}Friends and Readers{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Connect by username</h2>
+    <form action="{{ url_for('friends') }}" method="POST" class="friend-search">
+        <input type="text" name="username" placeholder="Enter exact username" required>
+        <button type="submit">Send friend request</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Friend requests</h2>
+    {% set ns = namespace(shown=false) %}
+    {% for friend in friendships %}
+        {% if friend.status == 'pending' and friend.receiver_id == reader.id %}
+            {% set ns.shown = true %}
+            <div class="friend-row">
+                <div>
+                    <strong>{{ friend.username }}</strong>
+                    <span class="muted"> wants to connect</span>
+                </div>
+                <form action="{{ url_for('accept_friend', requester_id=friend.requester_id) }}" method="POST">
+                    <button type="submit">Accept</button>
+                </form>
+            </div>
+        {% endif %}
+    {% endfor %}
+    {% if not ns.shown %}
+        <p>No incoming friend requests.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Friends</h2>
+    {% set ns = namespace(shown=false) %}
+    {% for friend in friendships %}
+        {% if friend.status == 'accepted' %}
+            {% set ns.shown = true %}
+            <div class="friend-row">
+                <div>
+                    <span class="presence-dot {{ 'online' if friend.online else 'offline' }}"></span>
+                    <a href="{{ url_for('reader_profile', reader_id=friend.id) }}"><strong>{{ friend.username }}</strong></a>
+                    <span class="muted">{{ 'Online' if friend.online else 'Offline' }}</span>
+                </div>
+                <div class="friend-actions">
+                    <a class="button" href="{{ url_for('chat', other_id=friend.id) }}">Chat</a>
+                    <form action="{{ url_for('remove_friend_route', other_id=friend.id) }}" method="POST">
+                        <button class="danger-button" type="submit">Remove</button>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+    {% if not ns.shown %}
+        <p>No accepted friends yet.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Other readers</h2>
+    {% for reader_item in all_readers %}
+        {% if reader_item.id != reader.id %}
+            <div class="friend-row">
+                <a href="{{ url_for('reader_profile', reader_id=reader_item.id) }}">
+                    <strong>{{ reader_item.username }}</strong>
+                </a>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endblock %}

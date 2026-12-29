@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | LibrArIan{% endblock %}
+
+{% block heading %}Your Reading Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <h1>Welcome back, {{ reader.username }}! 👋</h1>
+    <p>Your personal reading journey starts here.</p>
+</div>
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <h3>Books Read</h3>
+        <h1>{{ statistics.books_rated }}</h1>
+        <p>Books in your collection</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <h3>Average Rating</h3>
+        <h1>{{ "%.1f"|format(statistics.average_rating) }}/5</h1>
+        <p>Your average book rating</p>
+    </div>
+
+</div>
+
+<!-- QUICK ACTIONS -->
+
+<div class="section-heading">
+    <h2>Quick Actions</h2>
+    <p>What would you like to do today?</p>
+</div>
+
+<div class="action-grid">
+
+    <a href="{{ url_for('library') }}" class="action-card">
+        <span>📖</span>
+        <h3>My Library</h3>
+        <p>Explore your reading history.</p>
+    </a>
+
+    <a href="{{ url_for('add_book_route') }}" class="action-card">
+        <span>➕</span>
+        <h3>Add a Book</h3>
+        <p>Record something you've read.</p>
+    </a>
+
+    <a href="{{ url_for('profile') }}" class="action-card">
+        <span>👤</span>
+        <h3>Reading Profile</h3>
+        <p>See what your reading says about you.</p>
+    </a>
+
+    <a href="{{ url_for('preferences') }}" class="action-card">
+        <span>⚙️</span>
+        <h3>Preferences</h3>
+        <p>Tell LibrArIan what you enjoy.</p>
+    </a>
+
+    <a href="{{ url_for('recommendations') }}" class="action-card">
+        <span>✨</span>
+        <h3>Discover Books</h3>
+        <p>Find your next favourite read.</p>
+    </a>
+
+</div>
+
+<!-- RECENTLY READ -->
+
+<div class="section-heading">
+    <h2>Recently Read</h2>
+</div>
+
+<div class="card">
+
+    {% if ratings %}
+
+        {% for book in ratings[:5] %}
+
+            <div class="book-item">
+
+                <div>
+                    <h3>{{ book.title }}</h3>
+                    <p>{{ book.author or "Unknown author" }}</p>
+                </div>
+
+                <div class="book-rating">
+                    ⭐ {{ book.rating }}/5
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+        <a href="{{ url_for('library') }}" class="button">
+            View Full Library
+        </a>
+
+    {% else %}
+
+        <p>You haven't added any books yet.</p>
+
+        <a href="{{ url_for('add_book_route') }}" class="button">
+            Add Your First Book
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
