@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Discover Books | LibrArIan{% endblock %}
@@ -254,6 +253,95 @@
     color: #d6b779 !important;
     font-size: 13px;
 }
+
+/* LIGHT THEME OVERRIDE */
+.recommendations-page { color: #20242d; }
+.recommendations-page h1,
+.recommendations-page h2,
+.recommendations-page h3,
+.recommendations-page h4,
+.book-synopsis strong,
+.identity-warning { color: #6d28d9 !important; }
+.recommendations-page p,
+.recommendations-page .author,
+.recommendations-page ul,
+.dna-label { color: #667085; }
+.analysis-section,
+.dna-section,
+.reading-section,
+.analysis-card,
+.recommendation-card,
+.book-analysis-card,
+.empty-message,
+.book-synopsis { background: #ffffff; border-color: #dde2ec; }
+.analysis-description { color: #667085 !important; }
+.dna-bar { background: #e8ebf2; }
+.positive-fill { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+.negative-fill { background: linear-gradient(90deg, #ef4444, #f87171); }
+.section-label { background: #ede9fe; color: #6d28d9; }
+.recommendations-page .button { background: #7c3aed; color: #ffffff; }
+.recommendations-page .button:hover { background: #6d28d9; }
+.book-identity { border-bottom-color: #dde2ec; }
+.recommendation-card:hover { border-color: #7c3aed; }
+
+/* FUTURISTIC CANVA OVERRIDE */
+.recommendations-page { color:#eef7ff; }
+.recommendations-page h1,
+.recommendations-page h2,
+.recommendations-page h3,
+.recommendations-page h4,
+.book-synopsis strong,
+.identity-warning,
+.match-score { color:#27d8ff !important; }
+.recommendations-page p,
+.recommendations-page .author,
+.recommendations-page ul,
+.dna-label,
+.analysis-description { color:#9db3ca !important; }
+.analysis-section,
+.dna-section,
+.reading-section,
+.analysis-card,
+.recommendation-card,
+.book-analysis-card,
+.empty-message,
+.book-synopsis { background:rgba(17,27,48,.82); border-color:rgba(100,190,255,.24); backdrop-filter:blur(16px); }
+.dna-bar { background:rgba(100,190,255,.10); }
+.positive-fill { background:linear-gradient(90deg,#27d8ff,#8a4fff); }
+.negative-fill { background:linear-gradient(90deg,#ff4d8d,#a52dff); }
+.section-label { background:rgba(47,124,255,.16); color:#27d8ff; border:1px solid rgba(100,190,255,.24); }
+.recommendations-page .button { background:linear-gradient(100deg,#2f7cff,#8a4fff); color:#fff; }
+.recommendations-page .button:hover { background:linear-gradient(100deg,#27d8ff,#2f7cff); }
+.book-identity { border-bottom-color:rgba(100,190,255,.24); }
+.recommendation-card:hover { border-color:#27d8ff; box-shadow:0 16px 38px rgba(47,124,255,.18); }
+
+/* SHIMMERING GREEN SURFACES */
+.analysis-section,
+.dna-section,
+.reading-section,
+.analysis-card,
+.recommendation-card,
+.book-analysis-card,
+.empty-message,
+.book-synopsis {
+    background:linear-gradient(115deg,#effff7,#caffdf,#85efb1,#efffbf,#b9f5df);
+    background-size:260% 260%;
+    border-color:rgba(139,235,184,.72);
+    color:#183a2d;
+    animation:standaloneGreenShimmer 9s ease-in-out infinite alternate;
+}
+.recommendations-page p,
+.recommendations-page .author,
+.recommendations-page ul,
+.dna-label,
+.analysis-description { color:#315848 !important; }
+.recommendations-page .button {
+    background:linear-gradient(115deg,#b7f8cf,#69dda1,#e4ffad,#a5ecc5);
+    background-size:260% 260%;
+    color:#17432f;
+    animation:standaloneGreenShimmer 6s ease-in-out infinite alternate;
+}
+@keyframes standaloneGreenShimmer { 0%{background-position:0 50%} 100%{background-position:100% 50%} }
 
 @media (max-width: 600px) {
     .analysis-section,
