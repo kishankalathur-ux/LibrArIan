@@ -10,7 +10,7 @@ body {
     overflow-x: hidden;
     font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
     background:
-        radial-gradient(circle at 15% 20%, rgba(*39, 216, 255, 0.12*), transparent 24%), /*39, 216, 255, 0.12*/
+        radial-gradient(circle at 15% 20%, rgba(39, 216, 255, 0.12), transparent 24%), /* 39, 216, 255, 0.12 */
         radial-gradient(circle at 85% 80%, rgba(138, 79, 255, 0.16), transparent 28%),
         linear-gradient(145deg, #050914 0%, #0a1020 55%, #11102b 100%);
     color: #eef7ff;
@@ -591,6 +591,16 @@ html[data-theme="original"] textarea { background:#111725; color:#ffffff; border
 /* ORIGINAL THEME: buttons violet (#8b5cf6) with white text */
 html[data-theme="original"] button,
 html[data-theme="original"] .button { background:#8b5cf6; color:#ffffff; border-color:#8b5cf6; }
+
+/* Paste the new rules here: */
+html[data-theme="original"] .sidebar a {
+    color: #ffffff;
+}
+
+html[data-theme="original"] .sidebar a:hover {
+    background: #292f40;
+    color: #a78bfa;
+}
 
 /* BLUE THEME: page background deep midnight-blue gradient with cyan/indigo glows, near-white text (#f4faff) */
 html[data-theme="blue"] body {
