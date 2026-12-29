@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Settings | LibrArIan{% endblock %}
+{% block heading %}Settings{% endblock %}
+
+{% block content %}
+<div class="settings-page">
+    <div class="settings-grid">
+        <section class="card settings-panel">
+            <span class="settings-label">APPEARANCE</span>
+            <h2>Color Scheme</h2>
+            <p class="settings-description">Choose a theme for your entire LibrArIan experience.</p>
+
+            <form method="POST" action="{{ url_for('settings') }}">
+                <input type="hidden" name="action" value="theme">
+
+                <div class="theme-options">
+                    <label class="theme-option theme-original">
+                        <input type="radio" name="theme" value="original" {% if theme == 'original' %}checked{% endif %} onchange="applyThemePreview('original')">
+                        <span class="theme-preview">
+                            <span class="preview-glow"></span>
+                        </span>
+                        <span class="theme-name">Original</span>
+                        <span class="theme-detail">Black and purple</span>
+                    </label>
+
+                    <label class="theme-option theme-green">
+                        <input type="radio" name="theme" value="green" {% if theme == 'green' %}checked{% endif %} onchange="applyThemePreview('green')">
+                        <span class="theme-preview">
+                            <span class="preview-glow"></span>
+                        </span>
+                        <span class="theme-name">Current</span>
+                        <span class="theme-detail">Shimmering light green</span>
+                    </label>
+
+                    <label class="theme-option theme-blue">
+                        <input type="radio" name="theme" value="blue" {% if theme == 'blue' %}checked{% endif %} onchange="applyThemePreview('blue')">
+                        <span class="theme-preview">
+                            <span class="preview-glow"></span>
+                        </span>
+                        <span class="theme-name">Futuristic Blue</span>
+                        <span class="theme-detail">Animated blue shimmer</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="settings-save">Save Color Scheme</button>
+            </form>
+        </section>
+
+        <section class="card settings-panel account-stats">
+            <span class="settings-label">ACCOUNT</span>
+            <h2>{{ reader.username }}</h2>
+
+            <div class="settings-stats-grid">
+                <div class="settings-stat">
+                    <span class="settings-stat-icon">📚</span>
+                    <strong>{{ statistics.books_rated }}</strong>
+                    <span>Books Rated</span>
+                </div>
+                <div class="settings-stat">
+                    <span class="settings-stat-icon">⭐</span>
+                    <strong>{{ "%.1f"|format(statistics.average_rating) }}</strong>
+                    <span>Average Rating</span>
+                </div>
+                <div class="settings-stat">
+                    <span class="settings-stat-icon">👥</span>
+                    <strong>{{ accepted_friends }}</strong>
+                    <span>Friends</span>
+                </div>
+            </div>
+
+            <div class="account-details">
+                <div><span>Reader ID</span><strong>#{{ reader.id }}</strong></div>
+                <div><span>Favorite Genres</span><strong>{{ preferences.favourite_genres|length if preferences else 0 }}</strong></div>
+                <div><span>Favorite Themes</span><strong>{{ preferences.favourite_themes|length if preferences else 0 }}</strong></div>
+            </div>
+        </section>
+
+        <section class="card settings-panel">
+            <span class="settings-label">SECURITY</span>
+            <h2>Change Password</h2>
+            <form method="POST" action="{{ url_for('settings') }}">
+                <input type="hidden" name="action" value="password">
+                <label for="current_password">Current Password</label>
+                <input type="password" id="current_password" name="current_password" required minlength="6" autocomplete="current-password">
+                <label for="new_password">New Password</label>
+                <input type="password" id="new_password" name="new_password" required minlength="6" autocomplete="new-password">
+                <button type="submit">Update Password</button>
+            </form>
+        </section>
+
+        <section class="card settings-panel danger-panel">
+            <span class="settings-label danger-label">DANGER ZONE</span>
+            <h2>Delete Account</h2>
+            <p>This permanently deletes your account, ratings, preferences, friendships, and messages.</p>
+
+            <form method="POST" action="{{ url_for('settings') }}" onsubmit="return confirm('Delete this account permanently? This cannot be undone.')">
+                <input type="hidden" name="action" value="delete">
+                <label for="confirmation">Type <strong>{{ reader.username }}</strong> to confirm</label>
+                <input type="text" id="confirmation" name="confirmation" required autocomplete="off">
+                <button type="submit" class="delete-account-button">Delete My Account</button>
+            </form>
+        </section>
+    </div>
+</div>
+
+<style>
+.settings-page { max-width: 1100px; }
+.settings-grid { display: grid; gap: 22px; }
+.settings-panel { position: relative; overflow: hidden; }
+.settings-label { display:inline-block; margin-bottom:10px; font-size:11px; letter-spacing:1.6px; font-weight:700; }
+.settings-description { margin-bottom:18px; }
+.theme-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:18px 0 22px; }
+.theme-option { display:flex; flex-direction:column; gap:7px; cursor:pointer; border:1px solid var(--future-border); border-radius:14px; padding:12px; position:relative; }
+.theme-option input { position:absolute; opacity:0; }
+.theme-option:has(input:checked) { border-color:#27d8ff; box-shadow:0 0 0 2px rgba(39,216,255,.18),0 12px 30px rgba(47,124,255,.16); }
+.theme-preview { height:92px; border-radius:10px; position:relative; overflow:hidden; }
+.theme-original .theme-preview { background:linear-gradient(135deg,#080d18 0%,#171c29 55%,#7044d5); }
+.theme-green .theme-preview { background:linear-gradient(115deg,#effff7,#caffdf,#85efb1,#efffbf,#b9f5df); background-size:260% 260%; animation:settingsShimmer 7s ease-in-out infinite alternate; }
+.theme-blue .theme-preview { background:linear-gradient(115deg,#081b43,#0e64d9,#25b4ff,#6366f1,#0b2e68); background-size:260% 260%; animation:settingsShimmer 5s ease-in-out infinite alternate; }
+.preview-glow { position:absolute; inset:-30%; background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%); transform:rotate(12deg); animation:previewSweep 4s ease-in-out infinite; }
+.theme-name { font-weight:700; }
+.theme-detail { font-size:12px; }
+.settings-save { width:100%; }
+.settings-stats-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.settings-stat { display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center; border:1px solid var(--future-border); border-radius:12px; padding:18px 10px; }
+.settings-stat strong { font-family:'Orbitron','Segoe UI',sans-serif; font-size:24px; }
+.settings-stat-icon { font-size:24px; }
+.account-details { display:grid; gap:8px; margin-top:18px; }
+.account-details div { display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--future-border); padding-top:10px; }
+.danger-panel { border-color:rgba(255,77,141,.42); }
+.danger-label { color:#ff78a7; }
+.delete-account-button { background:linear-gradient(115deg,#ff8aac,#d94275,#a52dff); border-color:rgba(255,140,175,.6); margin-top:12px; }
+.danger-panel form { max-width:480px; }
+.danger-panel input { margin-top:8px; }
+@keyframes settingsShimmer { 0%{background-position:0 50%} 100%{background-position:100% 50%} }
+@keyframes previewSweep { 0%,20%{transform:translateX(-55%) rotate(12deg)} 70%,100%{transform:translateX(55%) rotate(12deg)} }
+@media(max-width:700px){ .theme-options,.settings-stats-grid{grid-template-columns:1fr} }
+</style>
+
+<script>
+function applyThemePreview(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("librarian-theme", theme);
+}
+</script>
+{% endblock %}
