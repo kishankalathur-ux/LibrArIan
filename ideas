@@ -1,11 +1,10 @@
-- Add a way where you can have a breakdown, if the input is a series, when you click it it shows the books in the series and your ratings of each induvidual book.
+- Add a way where you can have a breakdown, if the input is a series, when you click it it shows the books in the series and your ratings of each induvidual book. (Complete)
 
-- Make sure there are no repeats.
+- Make sure there are no repeats. (Complete)
 
-- Make it look for the cover art using an open source library.
-
+- Make it look for the cover art using an open source library. 
 - Look at Fable.
 
-- Add a Friends bar.
+- Add a Friends bar. (Complete)
 
-- Also add a password field.
+- Also add a password field. (Complete)
