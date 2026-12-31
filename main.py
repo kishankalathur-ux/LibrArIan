@@ -9,6 +9,9 @@ from flask import (
     jsonify
 )
 
+# MADE A CHANGE, does this update in Github?
+
+
 from pathlib import Path
 import os
 import json
@@ -145,9 +148,17 @@ def get_preferences_data(reader_id):
 # LOGIN / ACCOUNT CREATION
 # --------------------------------------------------
 
-@app.route("/", methods=["GET", "POST"])
+@app.route("/")
+def home():
+    if logged_in():
+        return redirect(url_for("dashboard"))
+    return render_template("index.html")
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    if logged_in():
+        return redirect(url_for("dashboard"))
 
     if request.method == "POST":
 
@@ -168,35 +179,59 @@ def login():
         reader = get_reader_by_username(username)
 
         if reader is None:
+            flash("We couldn't find that account. Please sign up first.", "error")
+            return redirect(url_for("login"))
 
-            try:
-                reader_id = create_reader(username, password)
+        if not verify_reader_password(reader, password):
+            flash("Incorrect username or password.", "error")
+            return redirect(url_for("login"))
 
-            except Exception as error:
-                print("Account creation error:", error)
-                flash("Could not create account.", "error")
-                return redirect(url_for("login"))
+        if not reader.get("password_hash"):
+            set_reader_password(reader["id"], password)
 
-            session["reader_id"] = reader_id
-
-        else:
-            if not verify_reader_password(reader, password):
-                flash("Incorrect username or password.", "error")
-                return redirect(url_for("login"))
-
-            if not reader.get("password_hash"):
-                set_reader_password(reader["id"], password)
-
-            session["reader_id"] = reader["id"]
+        session["reader_id"] = reader["id"]
 
         flash("Welcome to LibrArIan!", "success")
 
         return redirect(url_for("dashboard"))
 
     return render_template("login.html")
+
     
 
-   
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+    if logged_in():
+        return redirect(url_for("dashboard"))
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        if not username:
+            flash("Please enter a username.", "error")
+            return redirect(url_for("signup"))
+        if len(username) > 50:
+            flash("Usernames must be 50 characters or fewer.", "error")
+            return redirect(url_for("signup"))
+        if len(password) < 6 or len(password) > 128:
+            flash("Passwords must be between 6 and 128 characters.", "error")
+            return redirect(url_for("signup"))
+        if get_reader_by_username(username):
+            flash("That username is already taken. Please log in instead.", "error")
+            return redirect(url_for("signup"))
+
+        try:
+            reader_id = create_reader(username, password)
+        except sqlite3.IntegrityError:
+            flash("That username is already taken. Please choose another.", "error")
+            return redirect(url_for("signup"))
+
+        session["reader_id"] = reader_id
+        flash("Your account is ready. Welcome to LibrArIan!", "success")
+        return redirect(url_for("dashboard"))
+
+    return render_template("signup.html")
 
 
 # --------------------------------------------------

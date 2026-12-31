@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up | LibrArIan{% endblock %}
+{% block body_class %}public-page{% endblock %}
+
+{% block heading %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <h1>Create your account</h1>
+        <p>Start building a library that feels like yours.</p>
+
+        <form method="POST" action="{{ url_for('signup') }}">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Choose a username"
+                required
+                maxlength="50"
+                autocomplete="username"
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="At least 6 characters"
+                required
+                minlength="6"
+                maxlength="128"
+                autocomplete="new-password"
+            >
+
+            <button type="submit" class="login-button">Create Account</button>
+        </form>
+
+        <div class="login-footer">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+            <a class="auth-home-link" href="{{ url_for('home') }}">Back to home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

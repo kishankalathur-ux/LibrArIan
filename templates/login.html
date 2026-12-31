@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}Welcome | LibrArIan{% endblock %}
+{% block title %}Log In | LibrArIan{% endblock %}
+{% block body_class %}public-page{% endblock %}
 
-{% block heading %}Welcome to LibrArIan{% endblock %}
+{% block heading %}Log In{% endblock %}
 
 {% block content %}
 
@@ -10,15 +11,8 @@
 
     <div class="login-card">
 
-        <div class="login-icon">📚</div>
-
-        <h1>Find your next great read.</h1>
-
-        <p>
-            Your personal reading companion.
-            Track your books, discover your preferences,
-            and find stories you'll love using OpenAIAPI pls work
-        </p>
+        <h1>Welcome back</h1>
+        <p>Log in to pick up where your next great read begins.</p>
 
         <form method="POST" action="{{ url_for('login') }}">
 
@@ -42,23 +36,19 @@
                 name="password"
                 placeholder="Enter your password"
                 required
-                minlength="6"
                 maxlength="128"
                 autocomplete="current-password"
             >
 
             <button type="submit" class="login-button">
-                Enter LibrArIan (By Kesav Kalathur)→
+                Log In
             </button>
 
         </form>
 
         <div class="login-footer">
-            <p>
-                New here? Enter a username and password
-                to create your reader account (for example, Kishan).
-                (New readers agree to the Terms of Service: Recommendations can only be used once per day, or a $100 fine must be paid)
-            </p>
+            <p>New to LibrArIan? <a href="{{ url_for('signup') }}">Create an account</a></p>
+            <a class="auth-home-link" href="{{ url_for('home') }}">Back to home</a>
         </div>
 
     </div>

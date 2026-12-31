@@ -1,20 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>LibrArIan</title>
-</head>
-<body style="
-    background:
-        radial-gradient(circle at 20% 20%, rgba(39,216,255,.18), transparent 30%),
-        radial-gradient(circle at 80% 80%, rgba(138,79,255,.22), transparent 32%),
-        linear-gradient(145deg,#050914,#0a1020 55%,#11102b);
-    color: #eef7ff;
-    font-family: 'Segoe UI', Arial;
-    text-align: center;
-    padding-top: 100px;
-">
-    <h1 style="background:linear-gradient(100deg,#27d8ff,#2f7cff,#8a4fff); -webkit-background-clip:text; background-clip:text; color:transparent;">Welcome to LibrArIan</h1>
-    <p>Your personal AI-powered librarian.</p>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}LibrArIan | Your Go-To Online Library{% endblock %}
+{% block body_class %}landing-page{% endblock %}
+
+{% block content %}
+
+<header class="landing-nav">
+    <a class="landing-brand" href="{{ url_for('home') }}" aria-label="LibrArIan home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 7.5c4.2-1.6 8.2-.8 12 2.2v17c-3.8-3-7.8-3.8-12-2.2zM28 7.5c-4.2-1.6-8.2-.8-12 2.2v17c3.8-3 7.8-3.8 12-2.2z"/>
+            <path d="M20 12h5m-5 4h5"/>
+        </svg>
+        <span>Librarian</span>
+    </a>
+    <nav class="landing-nav-actions" aria-label="Account">
+        <a class="landing-nav-login" href="{{ url_for('login') }}">Login</a>
+        <a class="landing-nav-signup" href="{{ url_for('signup') }}">Sign Up</a>
+    </nav>
+</header>
+
+<div class="landing-scene">
+    <div class="landing-floor" aria-hidden="true"></div>
+    <section class="landing-hero" aria-labelledby="landing-title">
+        <div class="landing-copy">
+            <span class="landing-badge"><span aria-hidden="true">✧</span> Powered by OpenAI</span>
+            <h1 id="landing-title">Librarian</h1>
+            <h2>Your Go-To Online Library</h2>
+            <p>Your tool to find new books with OpenAI, see others' recommendations, and more.</p>
+            <div class="landing-hero-actions">
+                <a class="landing-button landing-button-primary" href="{{ url_for('signup') }}">Sign Up</a>
+                <a class="landing-button landing-button-secondary" href="{{ url_for('login') }}">Login</a>
+            </div>
+        </div>
+
+        <div class="landing-preview preview-left" aria-hidden="true">
+            <div class="preview-toolbar"><i></i><i></i><i></i></div>
+            <div class="preview-books">
+                <span class="preview-book book-one"><b>THE<br>STARS<br>ABOVE</b></span>
+                <span class="preview-book book-two"><b>GREEN<br>HORIZON</b></span>
+                <span class="preview-book book-three"><b>THE<br>WILDERNESS</b></span>
+            </div>
+            <span class="preview-tag">♙ &nbsp; Top recommendation</span>
+        </div>
+
+        <div class="landing-rating" aria-hidden="true"><span>★</span> 4.9</div>
+
+        <div class="landing-preview preview-right" aria-hidden="true">
+            <div class="preview-toolbar"><i></i><i></i><i></i></div>
+            <div class="preview-books">
+                <span class="preview-book book-four"><b>MATTER<br>&amp; MAGIC</b></span>
+                <span class="preview-book book-five"><b>SEA<br>OF STORIES</b></span>
+                <span class="preview-book book-six"><b>INTO THE<br>UNKNOWN</b></span>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

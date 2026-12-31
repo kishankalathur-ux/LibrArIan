@@ -20,15 +20,14 @@
     </script>
 </head>
 
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
+    {% if session.get('reader_id') %}
     <div class="sidebar">
 
         <div class="logo">
             <h2>📚 LibrArIan - By Kesav Kalathur</h2>
         </div>
-
-        {% if session.get('reader_id') %}
 
         <nav>
             <a href="{{ url_for('dashboard') }}">Dashboard</a>
@@ -46,19 +45,18 @@
             <a href="{{ url_for('logout') }}">Log Out</a>
         </div>
 
-        {% endif %}
-
     </div>
+    {% endif %}
 
     <main class="main-content">
 
+        {% if session.get('reader_id') %}
         <header class="topbar">
             <h3>{% block heading %}Welcome to LibrArIan{% endblock %}</h3>
 
-            {% if session.get('reader_id') %}
-                <span class="account-label"></span>
-            {% endif %}
+            <span class="account-label"></span>
         </header>
+        {% endif %}
 
         {% if session.get('reader_id') %}
         <div class="friends-bar">
